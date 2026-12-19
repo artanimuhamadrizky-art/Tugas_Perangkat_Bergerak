@@ -20,6 +20,7 @@ import 'modul_13/daftar_tugas_layar.dart' as modul13;
 import 'modul_13/data/repositori_api.dart';
 import 'modul_13/data/server_latihan.dart';
 import 'modul_13/data/service_tugas_api.dart';
+import 'modul_14/gerbang_sesi.dart';
 
 /// Menu utama: pilih modul yang ingin dibuka.
 ///
@@ -111,6 +112,11 @@ class MenuModul extends StatelessWidget {
             sinkron: sinkronSimulasi,
           );
         },
+      ),
+      (
+        'Modul 14',
+        'Autentikasi, token sesi, dan secure storage',
+        (_) => const GerbangSesi(),
       ),
     ];
     return Scaffold(
