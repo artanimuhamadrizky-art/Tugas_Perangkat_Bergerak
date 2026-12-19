@@ -1,9 +1,14 @@
+// Modul 4 · Layout responsif, tema, dan aksesibilitas
+// Jalankan modul ini saja: flutter run -t lib/modul_4/daftar_tugas_layar.dart
+
 import 'package:material_ui/material_ui.dart';
 
-import '../data/tugas_contoh.dart';
-import '../model/tugas.dart';
+import '../modul_2/data/tugas_contoh.dart';
+import '../modul_2/model/tugas.dart';
 import 'widget/kartu_tugas.dart';
 import 'widget/kisi_kartu.dart';
+
+void main() => runApp(const MaterialApp(home: DaftarTugasLayar()));
 
 /// Layar daftar tugas yang menyesuaikan jumlah kolom dengan lebar layar.
 class DaftarTugasLayar extends StatefulWidget {

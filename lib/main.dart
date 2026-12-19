@@ -1,5 +1,58 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'ui/daftar_tugas_layar.dart';
+import 'modul_1/latihan_pertama.dart';
+import 'modul_2/hasil_latihan_dart.dart';
+import 'modul_3/daftar_tugas_layar.dart' as modul3;
+import 'modul_4/daftar_tugas_layar.dart' as modul4;
 
-void main() => runApp(const MaterialApp(home: DaftarTugasLayar()));
+/// Menu utama: pilih modul yang ingin dibuka.
+///
+/// Tiap modul juga bisa dijalankan sendiri, misalnya
+/// `flutter run -t lib/modul_3/daftar_tugas_layar.dart`.
+void main() => runApp(const MaterialApp(home: MenuModul()));
+
+class MenuModul extends StatelessWidget {
+  const MenuModul({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final modul = <(String, String, WidgetBuilder)>[
+      (
+        'Modul 1',
+        'Ekosistem mobile, Flutter, dan aplikasi pertama',
+        (_) => const LatihanPertama(),
+      ),
+      (
+        'Modul 2',
+        'Dasar Dart: null safety, koleksi, fungsi, dan exception',
+        (_) => HasilLatihanDart(baris: hitungHasilValidasi()),
+      ),
+      (
+        'Modul 3',
+        'UI deklaratif, widget tree, dan state lokal',
+        (_) => const modul3.DaftarTugasLayar(),
+      ),
+      (
+        'Modul 4',
+        'Layout responsif, tema, dan aksesibilitas',
+        (_) => const modul4.DaftarTugasLayar(),
+      ),
+    ];
+    return Scaffold(
+      appBar: AppBar(title: const Text('Pemrograman Perangkat Bergerak')),
+      body: ListView(
+        children: [
+          for (final (judul, materi, layar) in modul)
+            ListTile(
+              title: Text(judul),
+              subtitle: Text(materi),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () =>
+                  Navigator.of(context)
+                      .push(MaterialPageRoute<void>(builder: layar)),
+            ),
+        ],
+      ),
+    );
+  }
+}

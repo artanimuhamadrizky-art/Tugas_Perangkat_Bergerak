@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../model/tugas.dart';
+import '../../modul_2/model/tugas.dart';
 
 /// Kartu satu tugas dengan checkbox status.
 class KartuTugas extends StatelessWidget {
