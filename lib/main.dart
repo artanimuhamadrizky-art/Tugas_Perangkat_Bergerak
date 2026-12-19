@@ -16,6 +16,10 @@ import 'modul_9/data/sinkron_simulasi.dart';
 import 'modul_12/daftar_tugas_layar.dart' as modul12;
 import 'modul_12/data/repositori_lokal.dart';
 import 'modul_12/data/service_lokal.dart';
+import 'modul_13/daftar_tugas_layar.dart' as modul13;
+import 'modul_13/data/repositori_api.dart';
+import 'modul_13/data/server_latihan.dart';
+import 'modul_13/data/service_tugas_api.dart';
 
 /// Menu utama: pilih modul yang ingin dibuka.
 ///
@@ -93,6 +97,20 @@ class MenuModul extends StatelessWidget {
           perangkat: const PerangkatNyata(),
           sinkron: sinkronSimulasi,
         ),
+      ),
+      (
+        'Modul 13',
+        'REST API: HTTP, JSON, CRUD, dan pagination',
+        (_) {
+          final server = ServerLatihan(tugasTambahan: 10);
+          return modul13.DaftarTugasLayar(
+            repositori: RepositoriApi(ServiceTugasApi(server.buatClient())),
+            sumber: 'Sumber: server HTTP tiruan',
+            ganggu: server.gangguBerikut,
+            perangkat: const PerangkatNyata(),
+            sinkron: sinkronSimulasi,
+          );
+        },
       ),
     ];
     return Scaffold(

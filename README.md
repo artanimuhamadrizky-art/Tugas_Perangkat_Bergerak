@@ -18,8 +18,10 @@ Aplikasi **Tugas Kuliah** dengan Flutter untuk mata kuliah Pemrograman Perangkat
 | `lib/modul_10/` | 10 · State bersama dengan ChangeNotifier |
 | `lib/modul_11/` | 11 · Arsitektur MVVM: ViewModel, Repository, dan Service |
 | `lib/modul_12/` | 12 · Penyimpanan lokal, mode offline, dan klasifikasi data |
+| `lib/modul_13/` | 13 · REST API: HTTP, JSON, CRUD, dan pagination |
+| `lib/modul_14/` | 14 · Autentikasi, token sesi, dan secure storage |
 
-`lib/main.dart` berisi menu untuk membuka tiap modul. Tag `p01` sampai `p12` menyimpan checkpoint tiap pertemuan.
+`lib/main.dart` berisi menu untuk membuka tiap modul. Tag `p01` sampai `p14` menyimpan checkpoint tiap pertemuan.
 
 ## Menjalankan
 
