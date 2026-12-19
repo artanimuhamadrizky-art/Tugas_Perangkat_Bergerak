@@ -7,6 +7,7 @@ import 'modul_4/daftar_tugas_layar.dart' as modul4;
 import 'modul_5/daftar_tugas_layar.dart' as modul5;
 import 'modul_6/data/perangkat_nyata.dart';
 import 'modul_6/daftar_tugas_layar.dart' as modul6;
+import 'modul_9/daftar_tugas_layar.dart' as modul9;
 
 /// Menu utama: pilih modul yang ingin dibuka.
 ///
@@ -51,6 +52,11 @@ class MenuModul extends StatelessWidget {
         'Modul 6',
         'Plugin perangkat, izin, dan privasi',
         (_) => const modul6.DaftarTugasLayar(perangkat: PerangkatNyata()),
+      ),
+      (
+        'Modul 9',
+        'Pemrograman asinkron: Future, Stream, dan error handling',
+        (_) => const modul9.DaftarTugasLayar(perangkat: PerangkatNyata()),
       ),
     ];
     return Scaffold(
