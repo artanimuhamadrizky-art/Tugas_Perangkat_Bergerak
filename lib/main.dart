@@ -4,6 +4,7 @@ import 'modul_1/latihan_pertama.dart';
 import 'modul_2/hasil_latihan_dart.dart';
 import 'modul_3/daftar_tugas_layar.dart' as modul3;
 import 'modul_4/daftar_tugas_layar.dart' as modul4;
+import 'modul_5/daftar_tugas_layar.dart' as modul5;
 
 /// Menu utama: pilih modul yang ingin dibuka.
 ///
@@ -36,6 +37,11 @@ class MenuModul extends StatelessWidget {
         'Modul 4',
         'Layout responsif, tema, dan aksesibilitas',
         (_) => const modul4.DaftarTugasLayar(),
+      ),
+      (
+        'Modul 5',
+        'Form, validasi, dan navigasi antarlayar',
+        (_) => const modul5.DaftarTugasLayar(),
       ),
     ];
     return Scaffold(
