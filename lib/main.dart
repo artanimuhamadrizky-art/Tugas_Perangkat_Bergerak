@@ -10,6 +10,8 @@ import 'modul_6/daftar_tugas_layar.dart' as modul6;
 import 'modul_9/daftar_tugas_layar.dart' as modul9;
 import 'modul_9/data/simulasi_tugas.dart';
 import 'modul_10/daftar_tugas_layar.dart' as modul10;
+import 'modul_11/data/repositori_memori.dart';
+import 'modul_11/data/service_tugas.dart';
 
 /// Menu utama: pilih modul yang ingin dibuka.
 ///
@@ -66,6 +68,14 @@ class MenuModul extends StatelessWidget {
         (_) => const modul10.DaftarTugasLayar(
           ambil: muatSimulasi,
           perangkat: PerangkatNyata(),
+        ),
+      ),
+      (
+        'Modul 11',
+        'Arsitektur MVVM: ViewModel, Repository, dan Service',
+        (_) => modul10.DaftarTugasLayar(
+          ambil: RepositoriMemori(const ServiceSimulasi()).ambil,
+          perangkat: const PerangkatNyata(),
         ),
       ),
     ];
