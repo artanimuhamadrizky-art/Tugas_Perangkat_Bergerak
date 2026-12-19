@@ -5,6 +5,8 @@ import 'modul_2/hasil_latihan_dart.dart';
 import 'modul_3/daftar_tugas_layar.dart' as modul3;
 import 'modul_4/daftar_tugas_layar.dart' as modul4;
 import 'modul_5/daftar_tugas_layar.dart' as modul5;
+import 'modul_6/data/perangkat_nyata.dart';
+import 'modul_6/daftar_tugas_layar.dart' as modul6;
 
 /// Menu utama: pilih modul yang ingin dibuka.
 ///
@@ -42,6 +44,11 @@ class MenuModul extends StatelessWidget {
         'Modul 5',
         'Form, validasi, dan navigasi antarlayar',
         (_) => const modul5.DaftarTugasLayar(),
+      ),
+      (
+        'Modul 6',
+        'Plugin perangkat, izin, dan privasi',
+        (_) => const modul6.DaftarTugasLayar(perangkat: PerangkatNyata()),
       ),
     ];
     return Scaffold(
