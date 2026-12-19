@@ -1,50 +1,43 @@
 import 'package:material_ui/material_ui.dart';
 
-void main() => runApp(const MaterialApp(home: LatihanPertama()));
+import 'model/tugas.dart';
 
-/// Layar pertama: penghitung tugas selesai untuk memastikan toolchain
-/// bekerja dan `setState` membangun ulang layar.
-class LatihanPertama extends StatefulWidget {
-  const LatihanPertama({super.key});
-
-  @override
-  State<LatihanPertama> createState() => _LatihanPertamaState();
+void main() {
+  // Setiap masukan diperiksa dengan aturan yang sama dengan form nanti.
+  final hasil = <String>[];
+  for (final input in [
+    '',
+    ' abc ',
+    ' abcd ',
+    'Baca materi Dart',
+    // Langkah 6: dua masukan tambahan untuk dicocokkan dengan prediksi.
+    '   ',
+    ' ab cd ',
+  ]) {
+    final galat = galatJudul(input);
+    if (galat != null) {
+      hasil.add('Ditolak [$input]: $galat');
+    } else {
+      final tugas = Tugas(input.trim());
+      hasil.add('Diterima [${tugas.judul}]: selesai=${tugas.selesai}');
+    }
+  }
+  runApp(MaterialApp(home: HasilLatihanDart(baris: hasil)));
 }
 
-class _LatihanPertamaState extends State<LatihanPertama> {
-  int jumlah = 0;
+/// Menampilkan hasil pemeriksaan model tugas sebelum form ditambahkan.
+class HasilLatihanDart extends StatelessWidget {
+  final List<String> baris;
 
-  void _tambah() {
-    setState(() {
-      jumlah++;
-    });
-  }
+  const HasilLatihanDart({super.key, required this.baris});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Tugas Kuliah')),
+      appBar: AppBar(title: const Text('Validasi data tugas')),
       body: ListView(
         padding: const EdgeInsets.all(16),
-        children: [
-          Text(
-            'Ringkasan tugas',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          Text('Tugas selesai: $jumlah'),
-          const SizedBox(height: 16),
-          const Card(
-            child: ListTile(
-              title: Text('Rancang layar daftar'),
-              subtitle: Text('Contoh tugas dari proyek ini'),
-            ),
-          ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _tambah,
-        tooltip: 'Tambah jumlah tugas selesai',
-        child: const Icon(Icons.add),
+        children: [for (final teks in baris) Text(teks)],
       ),
     );
   }
