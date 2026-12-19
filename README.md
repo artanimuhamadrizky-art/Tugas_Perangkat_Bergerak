@@ -1,17 +1,23 @@
-# tugas_kuliah
+# Tugas_Perangkat_Bergerak
 
-A new Flutter project.
+Aplikasi **Tugas Kuliah** dengan Flutter untuk mata kuliah Pemrograman Perangkat Bergerak.
 
-## Getting Started
+## Struktur
 
-This project is a starting point for a Flutter application.
+| Folder | Pertemuan |
+|---|---|
+| `lib/modul_1/` | 01 · Ekosistem mobile, Flutter, dan aplikasi pertama |
+| `lib/modul_2/` | 02 · Dasar Dart: null safety, koleksi, fungsi, dan exception |
+| `lib/modul_3/` | 03 · UI deklaratif, widget tree, dan state lokal |
+| `lib/modul_4/` | 04 · Layout responsif, tema, dan aksesibilitas |
 
-A few resources to get you started if this is your first Flutter project:
+`lib/main.dart` berisi menu untuk membuka tiap modul. Tag `p01` sampai `p04` menyimpan checkpoint tiap pertemuan.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Menjalankan
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter run                                   # menu semua modul
+flutter run -t lib/modul_3/daftar_tugas_layar.dart   # satu modul saja
+dart run lib/modul_2/latihan_dart.dart        # skrip latihan Dart
+```
