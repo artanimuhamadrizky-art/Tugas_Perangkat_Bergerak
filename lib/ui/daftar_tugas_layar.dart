@@ -2,12 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/tugas_contoh.dart';
 import '../model/tugas.dart';
+import 'widget/kartu_tugas.dart';
+import 'widget/kisi_kartu.dart';
 
-/// Layar daftar tugas.
-///
-/// Widget ini hanya menyimpan konfigurasi dan tidak berubah. Data yang
-/// berubah berada pada [_DaftarTugasLayarState].
-// Langkah 2: kerangka layar berupa StatefulWidget.
+/// Layar daftar tugas yang menyesuaikan jumlah kolom dengan lebar layar.
 class DaftarTugasLayar extends StatefulWidget {
   const DaftarTugasLayar({super.key});
 
@@ -16,34 +14,32 @@ class DaftarTugasLayar extends StatefulWidget {
 }
 
 class _DaftarTugasLayarState extends State<DaftarTugasLayar> {
-  // Langkah 3: daftar disimpan sebagai field agar bertahan di antara
-  // pemanggilan build(). Tanda [...] membuat salinan, sehingga perubahan
-  // pada daftar tidak ikut mengubah data contoh asli.
-  final List<Tugas> daftar = [...tugasContoh];
+  // Tugas ketiga sengaja berjudul panjang untuk menguji kartu sempit.
+  final List<Tugas> daftar = [
+    ...tugasContoh,
+    const Tugas('Susun laporan praktikum pemrograman perangkat bergerak'),
+  ];
 
-  // Langkah 5: callback yang dipanggil ketika checkbox diketuk.
-  // Objek Tugas bersifat immutable, jadi elemen diganti dengan objek baru.
   void ubah(int index) {
     setState(() {
       daftar[index] = daftar[index].ubahStatus();
     });
   }
 
-  // Langkah 4: build() hanya membaca state dan tidak membuat data baru.
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Tugas Kuliah')),
-      body: ListView.builder(
-        itemCount: daftar.length,
-        itemBuilder: (context, index) {
-          final tugas = daftar[index];
-          return CheckboxListTile(
-            title: Text(tugas.judul),
-            value: tugas.selesai,
-            onChanged: (_) => ubah(index),
-          );
-        },
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: KisiKartu(
+            children: [
+              for (final (index, tugas) in daftar.indexed)
+                KartuTugas(tugas: tugas, onUbah: () => ubah(index)),
+            ],
+          ),
+        ),
       ),
     );
   }
