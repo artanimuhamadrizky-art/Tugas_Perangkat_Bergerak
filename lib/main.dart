@@ -8,6 +8,8 @@ import 'modul_5/daftar_tugas_layar.dart' as modul5;
 import 'modul_6/data/perangkat_nyata.dart';
 import 'modul_6/daftar_tugas_layar.dart' as modul6;
 import 'modul_9/daftar_tugas_layar.dart' as modul9;
+import 'modul_9/data/simulasi_tugas.dart';
+import 'modul_10/daftar_tugas_layar.dart' as modul10;
 
 /// Menu utama: pilih modul yang ingin dibuka.
 ///
@@ -57,6 +59,14 @@ class MenuModul extends StatelessWidget {
         'Modul 9',
         'Pemrograman asinkron: Future, Stream, dan error handling',
         (_) => const modul9.DaftarTugasLayar(perangkat: PerangkatNyata()),
+      ),
+      (
+        'Modul 10',
+        'State bersama dengan ChangeNotifier',
+        (_) => const modul10.DaftarTugasLayar(
+          ambil: muatSimulasi,
+          perangkat: PerangkatNyata(),
+        ),
       ),
     ];
     return Scaffold(
