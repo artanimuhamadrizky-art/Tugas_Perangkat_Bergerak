@@ -13,6 +13,7 @@ Aplikasi **Tugas Kuliah** dengan Flutter untuk mata kuliah Pemrograman Perangkat
 | `lib/modul_5/` | 05 · Form, validasi, dan navigasi antarlayar |
 | `lib/modul_6/` | 06 · Plugin perangkat, izin, dan privasi |
 | `docs/modul_7/` | 07 · Integrasi MVP dan code review |
+| `docs/modul_8/` | 08 · Ujian Tengah Semester (catatan uji S1–S5) |
 
 `lib/main.dart` berisi menu untuk membuka tiap modul. Tag `p01` sampai `p08` menyimpan checkpoint tiap pertemuan.
 
