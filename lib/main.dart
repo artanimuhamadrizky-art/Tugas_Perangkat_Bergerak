@@ -12,10 +12,16 @@ import 'modul_9/data/simulasi_tugas.dart';
 import 'modul_10/daftar_tugas_layar.dart' as modul10;
 import 'modul_11/data/repositori_memori.dart';
 import 'modul_11/data/service_tugas.dart';
+import 'modul_9/data/sinkron_simulasi.dart';
+import 'modul_12/daftar_tugas_layar.dart' as modul12;
+import 'modul_12/data/repositori_lokal.dart';
+import 'modul_12/data/service_lokal.dart';
 
 /// Menu utama: pilih modul yang ingin dibuka.
 ///
 /// Modul 7 dan 8 berupa dokumen di folder `docs/`.
+/// Pertemuan 12 menyimpan data, jadi tugas di Modul 12 tetap ada setelah
+/// aplikasi ditutup.
 ///
 /// Tiap modul juga bisa dijalankan sendiri, misalnya
 /// `flutter run -t lib/modul_3/daftar_tugas_layar.dart`.
@@ -76,6 +82,16 @@ class MenuModul extends StatelessWidget {
         (_) => modul10.DaftarTugasLayar(
           ambil: RepositoriMemori(const ServiceSimulasi()).ambil,
           perangkat: const PerangkatNyata(),
+        ),
+      ),
+      (
+        'Modul 12',
+        'Penyimpanan lokal, mode offline, dan klasifikasi data',
+        (_) => modul12.DaftarTugasLayar(
+          repositori: RepositoriLokal(ServiceLokalPreferensi()),
+          sumber: 'Sumber: penyimpanan lokal',
+          perangkat: const PerangkatNyata(),
+          sinkron: sinkronSimulasi,
         ),
       ),
     ];
