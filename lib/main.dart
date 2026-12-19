@@ -10,6 +10,8 @@ import 'modul_6/daftar_tugas_layar.dart' as modul6;
 
 /// Menu utama: pilih modul yang ingin dibuka.
 ///
+/// Modul 7 dan 8 berupa dokumen di folder `docs/`.
+///
 /// Tiap modul juga bisa dijalankan sendiri, misalnya
 /// `flutter run -t lib/modul_3/daftar_tugas_layar.dart`.
 void main() => runApp(const MaterialApp(home: MenuModul()));

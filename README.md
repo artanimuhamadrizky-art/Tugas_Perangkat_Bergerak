@@ -10,8 +10,11 @@ Aplikasi **Tugas Kuliah** dengan Flutter untuk mata kuliah Pemrograman Perangkat
 | `lib/modul_2/` | 02 · Dasar Dart: null safety, koleksi, fungsi, dan exception |
 | `lib/modul_3/` | 03 · UI deklaratif, widget tree, dan state lokal |
 | `lib/modul_4/` | 04 · Layout responsif, tema, dan aksesibilitas |
+| `lib/modul_5/` | 05 · Form, validasi, dan navigasi antarlayar |
+| `lib/modul_6/` | 06 · Plugin perangkat, izin, dan privasi |
+| `docs/modul_7/` | 07 · Integrasi MVP dan code review |
 
-`lib/main.dart` berisi menu untuk membuka tiap modul. Tag `p01` sampai `p04` menyimpan checkpoint tiap pertemuan.
+`lib/main.dart` berisi menu untuk membuka tiap modul. Tag `p01` sampai `p08` menyimpan checkpoint tiap pertemuan.
 
 ## Menjalankan
 
@@ -21,3 +24,11 @@ flutter run                                   # menu semua modul
 flutter run -t lib/modul_3/daftar_tugas_layar.dart   # satu modul saja
 dart run lib/modul_2/latihan_dart.dart        # skrip latihan Dart
 ```
+
+## Catatan MVP (pertemuan 07)
+
+- Entrypoint: `lib/main.dart` (menu), versi MVP: `lib/modul_6/daftar_tugas_layar.dart`
+- Menjalankan: `flutter run -t lib/modul_6/daftar_tugas_layar.dart`
+- Perangkat uji: widget test dengan perangkat tiruan; emulator Android belum dipakai
+- Kasus uji yang berhasil: 6 dari 6 (lihat `docs/modul_7/tabel-uji.md`)
+- Batas versi: daftar hanya disimpan di memori
